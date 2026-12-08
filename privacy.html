@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Политика конфиденциальности • AlexGameDev</title>
+<meta name="description" content="AlexGameDev — инди-студия мобильных игр из Казахстана: Last Bus Run (раннер) и Welcome to the New Home (survivor-like). Скоро в RuStore.">
+<meta name="theme-color" content="#0A0A0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230A0A0F'/%3E%3Cpath d='M20 22h24c6 0 10 5 11 12l1 8c.5 4-4 6-7 3l-5-5H20l-5 5c-3 3-7.5 1-7-3l1-8c1-7 5-12 11-12z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0F;--card:#0d0d15;--violet:#8B5CF6;--blue:#3B82F6;--text:#e4e4e7;--muted:#a1a1aa;--dim:#71717a;
+  --line:rgba(255,255,255,.08);--grad:linear-gradient(90deg,#8B5CF6,#818cf8,#3B82F6);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(139,92,246,.35);color:#fff}
+.container{max-width:1160px;margin:0 auto;padding:0 20px}
+.display{font-family:Unbounded,Inter,sans-serif}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{border:1px solid var(--line);background:rgba(255,255,255,.03);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+
+/* Кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 22px;font-size:14px;font-weight:600;cursor:pointer;border:0;font-family:inherit;transition:all .3s var(--ease)}
+.btn-primary{background:linear-gradient(90deg,var(--violet),var(--blue));color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 8px 30px -8px rgba(124,58,237,.6)}
+.btn-primary:hover{filter:brightness(1.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),0 10px 40px -6px rgba(99,102,241,.85);transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.03);color:#f4f4f5;border:1px solid rgba(255,255,255,.1)}
+.btn-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25)}
+.btn-lg{padding:15px 30px;font-size:16px}
+
+/* Хедер */
+header{position:fixed;inset:0 0 auto 0;z-index:50;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+header.solid{background:rgba(10,10,15,.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-color:rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);display:grid;place-items:center;transition:border-color .3s}
+.logo:hover .logo-icon{border-color:rgba(139,92,246,.5)}
+.logo-text{font-family:Unbounded,sans-serif;font-weight:700;font-size:18px;color:#fff;letter-spacing:-.02em}
+.menu{display:flex;gap:32px}
+.menu a{position:relative;font-size:14px;color:var(--muted);transition:color .3s}
+.menu a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--grad);transition:width .3s}
+.menu a:hover{color:#fff}.menu a:hover::after{width:100%}
+.burger{display:none;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;align-items:center;justify-content:center}
+.mobile-menu{display:none;flex-direction:column;gap:4px;padding:8px 20px 20px;border-top:1px solid rgba(255,255,255,.06)}
+.mobile-menu a{padding:12px;border-radius:12px;color:#d4d4d8}
+.mobile-menu a:hover{background:rgba(255,255,255,.05)}
+header.open .mobile-menu{display:flex}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:140px 0 90px;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 75%)}
+.layer{position:absolute;inset:0;transition:transform .9s var(--ease);will-change:transform}
+.blob{position:absolute;border-radius:50%;filter:blur(110px)}
+.b1{left:-130px;top:40px;width:420px;height:420px;background:rgba(139,92,246,.28)}
+.b2{right:-100px;top:33%;width:380px;height:380px;background:rgba(59,130,246,.22)}
+.b3{left:33%;bottom:0;width:260px;height:260px;background:rgba(99,102,241,.16)}
+.cursor-glow{position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%),rgba(139,92,246,.16),transparent 65%)}
+.hero-fade{position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(transparent,var(--bg))}
+.hero-inner{max-width:900px;margin:0 auto;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);font-size:14px;color:#d4d4d8;margin-bottom:32px;backdrop-filter:blur(10px)}
+.dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--violet)}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--violet);animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,100%{transform:scale(2.4);opacity:0}}
+h1{font-family:Unbounded,sans-serif;font-weight:700;color:#fff;font-size:clamp(2rem,6.2vw,4.5rem);line-height:1.12;letter-spacing:-.02em}
+.hero p{max-width:640px;margin:24px auto 0;color:var(--muted);font-size:clamp(1rem,2vw,1.15rem)}
+.hero-btns{display:flex;gap:16px;justify-content:center;margin-top:40px;flex-wrap:wrap}
+
+/* Появление */
+.intro{opacity:0;transform:translateY(24px);animation:intro .8s var(--ease) forwards}
+@keyframes intro{to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+
+/* Секции */
+section.block{position:relative;padding:110px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--violet);margin-bottom:16px}
+.eyebrow::before{content:"";width:32px;height:1px;background:linear-gradient(90deg,var(--violet),var(--blue))}
+h2{font-family:Unbounded,sans-serif;font-weight:700;color:#fff;font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.15}
+.lead{margin-top:16px;color:var(--muted);max-width:640px}
+.head{margin-bottom:56px}
+
+/* Карточки игр */
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+.game{position:relative;border-radius:24px;padding:1px;transition:transform .5s var(--ease),opacity .8s var(--ease)}
+.game::before,.game::after{content:"";position:absolute;inset:0;border-radius:24px;transition:opacity .5s}
+.game::before{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.04),rgba(255,255,255,.1))}
+.game::after{background:linear-gradient(135deg,var(--violet),#6366f1,var(--blue));opacity:0}
+.game-glow{position:absolute;inset:-8px;border-radius:32px;background:linear-gradient(135deg,rgba(139,92,246,.45),rgba(59,130,246,.45));filter:blur(28px);opacity:0;transition:opacity .5s;z-index:-1}
+.game:hover{transform:translateY(-6px) scale(1.015)}
+.game:hover::before{opacity:0}.game:hover::after{opacity:1}.game:hover .game-glow{opacity:.6}
+.game-inner{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;border-radius:23px;overflow:hidden;background:rgba(13,13,21,.96)}
+.poster{position:relative;aspect-ratio:16/10;overflow:hidden}
+.poster svg,.poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.game:hover .poster svg,.game:hover .poster img{transform:scale(1.05)}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0d0d15,transparent 55%);pointer-events:none}
+.status{position:absolute;left:16px;top:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:500;backdrop-filter:blur(10px)}
+.status i{width:6px;height:6px;border-radius:50%}
+.st-release{border:1px solid rgba(52,211,153,.3);background:rgba(52,211,153,.1);color:#a7f3d0}.st-release i{background:#34d399}
+.st-dev{border:1px solid rgba(59,130,246,.3);background:rgba(59,130,246,.1);color:#bfdbfe}.st-dev i{background:var(--blue)}
+.game-body{flex:1;display:flex;flex-direction:column;padding:26px 28px 28px}
+.genre{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
+.game h3{font-family:Unbounded,sans-serif;font-size:24px;color:#fff;margin-top:8px;line-height:1.25}
+.game-desc{flex:1;margin-top:12px;color:var(--muted)}
+.progress-head{display:flex;justify-content:space-between;font-size:14px;margin:24px 0 8px;color:var(--muted)}
+.progress-head b{color:#fff}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--blue));box-shadow:0 0 16px rgba(99,102,241,.7);transition:width 1.6s var(--ease) .3s}
+
+/* О студии */
+.about-glow{position:absolute;left:50%;top:30%;transform:translateX(-50%);width:720px;max-width:100%;height:420px;border-radius:50%;background:rgba(139,92,246,.1);filter:blur(140px);z-index:-1;pointer-events:none}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feature{padding:28px;height:100%;transition:border-color .3s,background .3s,opacity .8s var(--ease),transform .8s var(--ease)}
+.feature:hover{border-color:rgba(139,92,246,.3);background:rgba(255,255,255,.05)}
+.f-icon{width:48px;height:48px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(59,130,246,.22));display:grid;place-items:center;color:#fff;margin-bottom:20px;transition:transform .3s}
+.feature:hover .f-icon{transform:scale(1.1)}
+.feature h3{font-family:Unbounded,sans-serif;font-size:17px;color:#fff;font-weight:600;line-height:1.35}
+.feature p{margin-top:12px;font-size:14px;color:var(--muted)}
+.tech{margin-top:64px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.tech h3{font-family:Unbounded,sans-serif;font-size:20px;color:#fff;font-weight:600}
+.tech p{font-size:14px;color:var(--muted);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;list-style:none}
+.chips li{padding:10px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);transition:all .3s}
+.chips li:hover{border-color:rgba(59,130,246,.45);background:rgba(59,130,246,.07)}
+.chips b{display:block;font-size:14px;color:#fff}.chips small{display:block;font-size:12px;color:var(--dim)}
+
+/* Подвал */
+footer{position:relative;border-top:1px solid rgba(255,255,255,.06);padding-top:100px}
+footer::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(139,92,246,.6),transparent)}
+.contact-card{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;padding:40px}
+dl div+div{margin-top:20px}
+dt{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+dd{margin-top:6px;color:#fff}
+dd small{display:block;color:var(--muted);font-size:14px}
+.mail{font-size:18px;font-weight:500;word-break:break-all;text-decoration:underline;text-decoration-color:rgba(139,92,246,.4);text-underline-offset:4px;transition:text-decoration-color .3s}
+.mail:hover{text-decoration-color:var(--violet)}
+.contact-actions{display:flex;flex-direction:column;justify-content:space-between;gap:24px;border-left:1px solid rgba(255,255,255,.06);padding-left:32px}
+.contact-actions .row{display:flex;flex-wrap:wrap;gap:12px}
+.privacy-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#d4d4d8;background:none;border:0;cursor:pointer;font-family:inherit;transition:color .3s;padding:0}
+.privacy-link:hover{color:#fff}
+.foot-bottom{margin-top:64px;padding:32px 0;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.foot-nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--dim)}
+.foot-nav a:hover{color:#fff}
+.copy{padding-bottom:40px;font-size:12px;color:#52525b}
+
+/* Тост */
+.toast{position:fixed;left:50%;bottom:24px;z-index:100;transform:translate(-50%,24px) scale(.96);opacity:0;pointer-events:none;transition:all .4s var(--ease);display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(20,20,31,.92);backdrop-filter:blur(20px);color:#fff;font-size:14px;box-shadow:0 10px 40px -10px rgba(124,58,237,.6);white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast i{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--blue));display:grid;place-items:center}
+
+/* Модальное окно политики */
+.modal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+.modal.open{visibility:visible;opacity:1}
+.modal-backdrop{position:absolute;inset:0;background:rgba(5,5,10,.75);backdrop-filter:blur(8px)}
+.modal-box{position:relative;width:100%;max-width:820px;max-height:88vh;display:flex;flex-direction:column;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:#0f0f18;box-shadow:0 30px 80px -20px rgba(124,58,237,.45);transform:translateY(30px) scale(.97);transition:transform .45s var(--ease)}
+.modal.open .modal-box{transform:none}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 28px;border-bottom:1px solid rgba(255,255,255,.06)}
+.modal-head h2{font-size:clamp(1.1rem,3vw,1.5rem)}
+.close{flex-shrink:0;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;font-size:20px;line-height:1}
+.close:hover{background:rgba(255,255,255,.1)}
+.modal-body{overflow-y:auto;padding:24px 28px 32px;color:var(--muted);font-size:15px}
+.modal-body h3{font-family:Unbounded,sans-serif;font-size:17px;color:#fff;margin:28px 0 10px;font-weight:600}
+.modal-body p,.modal-body ul{margin-bottom:12px}
+.modal-body ul{padding-left:20px}.modal-body li{margin-bottom:6px}
+.modal-body strong{color:#e4e4e7}
+.modal-body a{color:#fff;text-decoration:underline;text-decoration-color:rgba(139,92,246,.5)}
+.updated{font-size:13px;color:var(--dim)}
+body.lock{overflow:hidden}
+
+
+/* ===== ЖЁСТКИЕ ЭФФЕКТЫ ===== */
+/* Прелоадер */
+#loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .7s var(--ease),visibility .7s}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{font-family:Unbounded,sans-serif;font-weight:700;font-size:28px;color:#fff;letter-spacing:-.02em}
+.loader-bar{width:200px;height:3px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.loader-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--blue));box-shadow:0 0 14px var(--violet);animation:load 1s var(--ease) forwards}
+@keyframes load{to{width:100%}}
+/* Полоса прокрутки сверху */
+#scrollbar{position:fixed;top:0;left:0;height:2px;width:100%;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--violet),var(--blue));box-shadow:0 0 12px var(--violet)}
+/* Частицы */
+#particles{position:absolute;inset:0;width:100%;height:100%}
+/* Кастомный курсор */
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:300;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid rgba(139,92,246,.7);transition:opacity .3s,width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),background .25s,border-color .25s}
+.cur-ring.hover{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(139,92,246,.12);border-color:rgba(59,130,246,.8)}
+@media (pointer:fine){body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:none}.cur-dot.on,.cur-ring.on{opacity:1}}
+/* Заголовок по словам */
+h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);filter:blur(8px);animation:word .9s var(--ease) forwards}
+@keyframes word{to{opacity:1;transform:none;filter:blur(0)}}
+.grad-anim{background:linear-gradient(90deg,#8B5CF6,#3B82F6,#22D3EE,#8B5CF6);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:word .9s var(--ease) forwards,shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+/* Статистика в hero */
+.stats{display:flex;justify-content:center;gap:16px;margin-top:56px;flex-wrap:wrap}
+.stat{min-width:170px;padding:18px 24px;text-align:center}
+.stat b{display:block;font-family:Unbounded,sans-serif;font-size:30px;color:#fff;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+/* Бегущая строка */
+.marquee{position:relative;overflow:hidden;border-block:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.015);padding:22px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee-track{display:flex;width:max-content;gap:48px;animation:marquee 32s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:Unbounded,sans-serif;font-size:clamp(18px,2.6vw,28px);font-weight:600;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.28);transition:color .3s}
+.marquee-track span:hover{color:#fff;-webkit-text-stroke-color:transparent}
+.marquee-track em{font-style:normal;color:var(--violet);font-size:22px;align-self:center}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* 3D наклон карточек и блик */
+.games{perspective:1200px}
+.game.tilting{transition:transform .12s linear,opacity .8s var(--ease)}
+.game-inner{transform-style:preserve-3d}
+.glare{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:23px;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.14),transparent 45%)}
+.game:hover .glare{opacity:1}
+/* Вращающаяся неоновая рамка */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.game::after{background:conic-gradient(from var(--ang),#8B5CF6,#3B82F6,#22D3EE,#6366f1,#8B5CF6)!important;animation:spin 4s linear infinite}
+@keyframes spin{to{--ang:360deg}}
+/* Подсветка под курсором на стеклянных карточках */
+.spot{position:relative;overflow:hidden}
+.spot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(300px circle at var(--sx,50%) var(--sy,50%),rgba(139,92,246,.16),transparent 60%)}
+.spot:hover::before{opacity:1}
+.spot>*{position:relative}
+/* Магнитные кнопки */
+.magnetic{transition:transform .35s var(--ease),filter .3s,box-shadow .3s,background .3s,border-color .3s}
+@media (max-width:768px){.stats{gap:10px}.stat{min-width:0;flex:1 1 40%;padding:14px}.stat b{font-size:24px}}
+
+
+/* Галерея */
+.tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-bottom:28px;flex-wrap:wrap}
+.tab{border:0;background:none;color:var(--muted);font:600 14px Inter,sans-serif;padding:10px 20px;border-radius:999px;cursor:pointer;transition:all .3s var(--ease)}
+.tab:hover{color:#fff}
+.tab.active{color:#fff;background:linear-gradient(90deg,var(--violet),var(--blue));box-shadow:0 6px 24px -8px rgba(124,58,237,.7)}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.shot{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#111;cursor:pointer;padding:0;transition:transform .4s var(--ease),border-color .3s,box-shadow .3s;animation:pop .5s var(--ease) both}
+.shot.hidden{display:none}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.shot span{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;font-size:13px;font-weight:500;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(5,5,10,.85));opacity:0;transform:translateY(8px);transition:all .35s var(--ease)}
+.shot:hover{transform:translateY(-4px);border-color:rgba(139,92,246,.6);box-shadow:0 14px 40px -12px rgba(124,58,237,.6)}
+.shot:hover img{transform:scale(1.07)}
+.shot:hover span,.shot.wide span{opacity:1;transform:none}
+.shot.wide{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.lightbox{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:24px 70px;background:rgba(5,5,10,.9);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox figure{max-width:1200px;width:100%;transform:scale(.95);transition:transform .4s var(--ease)}
+.lightbox.open figure{transform:none}
+.lightbox img{width:100%;max-height:80vh;object-fit:contain;border-radius:16px;box-shadow:0 30px 80px -20px rgba(124,58,237,.5)}
+.lightbox figcaption{text-align:center;color:#d4d4d8;margin-top:14px;font-size:15px}
+.lb-btn{position:absolute;width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;font-size:28px;line-height:1;cursor:pointer;transition:background .3s}
+.lb-btn:hover{background:rgba(139,92,246,.35)}
+.lb-close{top:20px;right:20px}.lb-prev{left:14px;top:50%;margin-top:-24px}.lb-next{right:14px;top:50%;margin-top:-24px}
+@media (max-width:900px){.shots{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.shots{grid-template-columns:1fr}.shot.wide{grid-column:auto;grid-row:auto;aspect-ratio:16/9}.lightbox{padding:20px 10px}.lb-prev,.lb-next{top:auto;bottom:20px;margin:0}}
+
+/* Адаптив */
+@media (max-width:900px){
+  .games,.features{grid-template-columns:1fr}
+  .contact-card{grid-template-columns:1fr;padding:28px}
+  .contact-actions{border-left:0;padding-left:0}
+  .tech{padding:28px}
+}
+@media (max-width:768px){
+  .menu,.nav .btn-primary{display:none}
+  .burger{display:flex}
+  .nav{height:64px}
+  section.block{padding:80px 0}
+  .hero-btns .btn{width:100%}
+  .shapes{display:none}
+  .game-body{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.intro{opacity:1;transform:none}
+}
+
+.policy{max-width:820px;margin:0 auto;padding:130px 20px 80px;color:var(--muted)}
+.policy h1{font-size:clamp(1.9rem,5vw,3rem);margin-bottom:12px}
+.policy h3{font-family:Unbounded,sans-serif;font-size:18px;color:#fff;margin:36px 0 12px;font-weight:600;padding-top:24px;border-top:1px solid rgba(255,255,255,.06)}
+.policy p,.policy ul{margin-bottom:12px}.policy ul{padding-left:20px}.policy li{margin-bottom:6px}
+.policy strong{color:#e4e4e7}
+.policy a{color:#fff;text-decoration:underline;text-decoration-color:rgba(139,92,246,.5);text-underline-offset:3px}
+.back{display:flex;width:max-content;align-items:center;gap:8px;font-size:14px;color:var(--muted)!important;text-decoration:none!important;margin-bottom:24px}
+.back:hover{color:#fff!important}
+.policy .glass{padding:28px 32px;margin-top:28px}
+</style>
+</head>
+<body>
+<header class="solid">
+  <div class="container nav">
+    <a href="index.html" class="logo"><span class="logo-text">Alex<span class="grad-text">GameDev</span></span></a>
+    <a href="index.html" class="btn btn-ghost">На главную</a>
+  </div>
+</header>
+<main class="policy">
+  <a class="back" href="index.html">&larr; На главную</a>
+  <span class="eyebrow">Privacy Policy</span>
+  <h1>Политика <span class="grad-text">конфиденциальности</span></h1>
+  <div class="glass">
+      <p class="updated" style="font-size:13px;color:var(--dim)">Дата вступления в силу и последнего обновления: 6 декабря 2026 г.</p>
+
+      <h3>1. Общие положения</h3>
+      <p>Настоящая Политика конфиденциальности (далее — «Политика») описывает, какие данные собираются и как они используются при установке и использовании мобильных игр и приложений студии AlexGameDev (далее — «Приложения»), а также этого сайта.</p>
+      <p>Оператором данных является <strong>ИП Шнаров Алексей Юрьевич</strong> (IE Shnarov Aleksey), Республика Казахстан (далее — «Разработчик», «мы»). Email: <a href="mailto:aleksssivcimovic@gmail.com">aleksssivcimovic@gmail.com</a>.</p>
+      <p>Обработка данных осуществляется в соответствии с Законом Республики Казахстан «О персональных данных и их защите», а также с учётом требований законодательства стран, в которых распространяются Приложения. Устанавливая и используя Приложения, вы соглашаетесь с условиями настоящей Политики. Если вы не согласны с ними, пожалуйста, не используйте Приложения.</p>
+
+      <h3>2. Какие данные мы собираем</h3>
+      <p>Наши игры не требуют регистрации. Мы не запрашиваем имя, номер телефона, адрес электронной почты, геолокацию, доступ к контактам, камере, микрофону или файлам.</p>
+      <p>При использовании Приложений могут обрабатываться:</p>
+      <ul>
+        <li><strong>Игровой прогресс и настройки</strong> (уровни, игровая валюта, громкость, язык) — хранятся локально на вашем устройстве и не передаются Разработчику.</li>
+        <li><strong>Технические данные устройства</strong>: модель, версия ОС, язык системы, тип подключения к сети, IP-адрес, сведения о сбоях.</li>
+        <li><strong>Рекламные идентификаторы</strong> (например, рекламный идентификатор Android) и данные о взаимодействии с рекламой (показы, клики, просмотры роликов) — обрабатываются рекламными партнёрами из раздела 4.</li>
+        <li><strong>Данные о покупках</strong> (если есть встроенные покупки): факт и статус платежа. Платёжные данные обрабатывает платёжная система магазина приложений, Разработчику они не передаются.</li>
+        <li><strong>Данные, которые вы сообщаете сами</strong> при обращении в поддержку: ваш email и содержание письма.</li>
+      </ul>
+
+      <h3>3. Цели обработки</h3>
+      <ul>
+        <li>обеспечение работы Приложений и сохранение игрового прогресса;</li>
+        <li>показ рекламы, в том числе рекламы за вознаграждение, и оценка её эффективности;</li>
+        <li>обработка встроенных покупок;</li>
+        <li>анализ сбоев, исправление ошибок и улучшение качества игр;</li>
+        <li>ответы на обращения пользователей;</li>
+        <li>выполнение требований законодательства.</li>
+      </ul>
+      <p>Мы не продаём ваши данные и не используем их для целей, не указанных в настоящей Политике.</p>
+
+      <h3>4. Сторонние сервисы</h3>
+      <p>Приложения используют сторонние SDK, которые могут самостоятельно собирать и обрабатывать данные в соответствии со своими политиками конфиденциальности:</p>
+      <ul>
+        <li><strong>RuStore SDK</strong> (ООО «ВК») — распространение Приложений, обновления, встроенные покупки и отзывы.</li>
+        <li><strong>VK Реклама / myTarget SDK</strong> (ООО «ВК») — показ рекламы. SDK может использовать рекламный идентификатор, технические данные устройства и IP-адрес для подбора и показа рекламы, а также для предотвращения мошенничества.</li>
+      </ul>
+      <p>Отключить персонализированную рекламу или сбросить рекламный идентификатор можно в настройках устройства (раздел «Конфиденциальность» → «Реклама» или аналогичный).</p>
+
+      <h3>5. Хранение и защита данных</h3>
+      <p>Игровой прогресс хранится на вашем устройстве и удаляется вместе с Приложением. Переписка с поддержкой хранится не дольше, чем необходимо для ответа на обращение и выполнения требований законодательства.</p>
+      <p>Мы принимаем разумные организационные и технические меры для защиты данных от несанкционированного доступа, изменения, раскрытия или уничтожения. Однако ни один способ передачи данных через интернет не гарантирует абсолютную безопасность.</p>
+
+      <h3>6. Дети</h3>
+      <p>Приложения не предназначены для сбора персональных данных детей. Мы сознательно не собираем персональные данные лиц младше 13 лет (или иного возраста, установленного законодательством вашей страны). Если вы считаете, что ребёнок передал нам свои данные, свяжитесь с нами — мы удалим такую информацию.</p>
+
+      <h3>7. Ваши права</h3>
+      <ul>
+        <li>получать информацию о том, какие ваши данные обрабатываются;</li>
+        <li>требовать уточнения, блокирования или удаления ваших данных;</li>
+        <li>отозвать согласие на обработку данных;</li>
+        <li>отказаться от персонализированной рекламы в настройках устройства.</li>
+      </ul>
+      <p>Для реализации своих прав напишите на <a href="mailto:aleksssivcimovic@gmail.com">aleksssivcimovic@gmail.com</a>. Мы ответим в срок, установленный законодательством.</p>
+
+      <h3>8. Изменения политики</h3>
+      <p>Мы можем время от времени обновлять настоящую Политику. Актуальная версия всегда доступна на этом сайте, дата последнего обновления указана в начале документа. Продолжая использовать Приложения после изменений, вы соглашаетесь с обновлённой Политикой.</p>
+
+      <h3>9. Контакты</h3>
+      <p>ИП Шнаров Алексей Юрьевич (IE Shnarov Aleksey)<br>Республика Казахстан<br>Email: <a href="mailto:aleksssivcimovic@gmail.com">aleksssivcimovic@gmail.com</a></p>
+    </div>
+  <p class="copy" style="margin-top:40px">© 2026 AlexGameDev • ИП Шнаров А.Ю. Все права защищены.</p>
+</main>
+</body>
+</html>
