@@ -12,3 +12,10 @@
 
 Скриншоты: положите новый файл в images/ и поменяйте путь в index.html
 (в коде есть комментарии, где это сделать).
+
+БОЛЬШИЕ ПРОЕКТЫ (секция id="big")
+  Симулятор программиста с переключателем HTML / Godot.
+  Скриншоты Godot-версии: images/progger-*.jpg
+  Скриншоты HTML-версии:  images/devsim-*.jpg (+ видео devsim-*.mp4)
+  Прямые ссылки на версию: index.html#big-godot  и  index.html#big-html
+  Прогресс переноса на Godot: в index.html найдите data-progress="35" и поменяйте число.

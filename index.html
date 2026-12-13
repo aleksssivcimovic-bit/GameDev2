@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AlexGameDev — инди-студия мобильных игр</title>
-<meta name="description" content="AlexGameDev — инди-студия мобильных игр из Казахстана: Last Bus Run (раннер), Welcome to the New Home (survivor-like) и Симулятор программиста (бета). Скоро в RuStore.">
+<meta name="description" content="AlexGameDev — инди-студия мобильных игр из Казахстана: Last Bus Run (раннер), Welcome to the New Home (survivor-like) и Симулятор программиста (Progger Simulator, HTML-бета и Godot). Скоро в RuStore.">
 <meta name="theme-color" content="#0A0A0F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230A0A0F'/%3E%3Cpath d='M20 22h24c6 0 10 5 11 12l1 8c.5 4-4 6-7 3l-5-5H20l-5 5c-3 3-7.5 1-7-3l1-8c1-7 5-12 11-12z' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -302,6 +302,118 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);
 @media (max-width:900px){.player-wrap{grid-template-columns:1fr}.chapters{flex-direction:row;flex-wrap:wrap}.chap-title{width:100%}.chap{flex:1 1 45%}}
 @media (max-width:560px){.p-vol,.p-chap,#pBack,#pFwd{display:none}.p-time{flex:1}.p-big{width:68px;height:68px;margin:-34px 0 0 -34px}}
 
+/* ===== БОЛЬШИЕ ПРОЕКТЫ ===== */
+.menu a.hot{color:#fff}
+.menu a.hot b{margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.06em;color:#0A0A0F;background:linear-gradient(90deg,#fbbf24,#f97316);vertical-align:2px}
+#big{overflow:hidden}
+.big-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.big-bg::before{content:"";position:absolute;left:-10%;top:0;width:60%;height:520px;border-radius:50%;background:var(--pane-a,rgba(139,92,246,.16));filter:blur(150px);transition:background .8s}
+.big-bg::after{content:"";position:absolute;right:-10%;bottom:10%;width:50%;height:460px;border-radius:50%;background:var(--pane-b,rgba(59,130,246,.14));filter:blur(150px);transition:background .8s}
+#big[data-mode="godot"]{--pane-a:rgba(71,140,191,.2);--pane-b:rgba(34,211,238,.12)}
+#big[data-mode="html"]{--pane-a:rgba(249,115,22,.14);--pane-b:rgba(139,92,246,.14)}
+.big-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:40px}
+.big-head .head{margin-bottom:0}
+
+/* Переключатель HTML / Godot */
+.engine-switch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:6px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.035);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.engine-switch .knob{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:15px;background:linear-gradient(135deg,#f97316,#e34c26);box-shadow:0 8px 28px -8px rgba(227,76,38,.8);transition:transform .55s var(--ease),background .55s,box-shadow .55s}
+.engine-switch[data-mode="godot"] .knob{transform:translateX(100%);background:linear-gradient(135deg,#478cbf,#22d3ee);box-shadow:0 8px 28px -8px rgba(71,140,191,.9)}
+.eng{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:12px 22px;border:0;background:none;color:var(--muted);cursor:pointer;font:600 15px Inter,sans-serif;border-radius:15px;transition:color .35s;white-space:nowrap}
+.eng small{display:block;font-size:11px;font-weight:500;opacity:.75;line-height:1.2}
+.eng span{text-align:left;line-height:1.25}
+.eng svg{flex-shrink:0}
+.eng[aria-selected="true"]{color:#fff}
+.eng:not([aria-selected="true"]):hover{color:#fff}
+
+/* Панели */
+.pane{display:none}
+.pane.on{display:block;animation:paneIn .7s var(--ease) both}
+@keyframes paneIn{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.pane-sub{display:flex;align-items:center;gap:14px;margin:72px 0 24px;font-family:Unbounded,sans-serif;font-size:clamp(1.15rem,2.4vw,1.5rem);color:#fff;font-weight:600}
+.pane-sub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.12),transparent)}
+
+/* Главная карточка проекта */
+.showcase{display:grid;grid-template-columns:1.35fr 1fr;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:rgba(13,13,21,.92);box-shadow:0 40px 100px -40px var(--sc-shadow,rgba(124,58,237,.7));position:relative}
+.showcase::before{content:"";position:absolute;inset:0;border-radius:28px;padding:1px;background:var(--sc-border,linear-gradient(135deg,var(--violet),transparent 45%,var(--blue)));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
+.pane-godot .showcase{--sc-shadow:rgba(71,140,191,.75);--sc-border:linear-gradient(135deg,#478cbf,transparent 45%,#22d3ee)}
+.pane-html .showcase{--sc-shadow:rgba(227,76,38,.55);--sc-border:linear-gradient(135deg,#f97316,transparent 45%,var(--violet))}
+.sc-media{position:relative;min-height:340px;overflow:hidden;cursor:zoom-in}
+.sc-media img,.sc-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.showcase:hover .sc-media img,.showcase:hover .sc-media video{transform:scale(1.04)}
+.sc-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(13,13,21,1),transparent 32%);pointer-events:none}
+.sc-body{padding:36px 36px 34px;display:flex;flex-direction:column}
+.sc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tag{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#e4e4e7}
+.tag i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag-godot{color:#a5d8ff;border-color:rgba(71,140,191,.45);background:rgba(71,140,191,.12)}
+.tag-html{color:#fdba74;border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.1)}
+.tag-live i{animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.sc-body h3{font-family:Unbounded,sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.12;color:#fff}
+.sc-alt{margin-top:6px;font-size:14px;color:var(--dim)}
+.sc-desc{margin-top:16px;color:var(--muted)}
+.sc-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.sc-facts div{padding:12px 10px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);text-align:center}
+.sc-facts b{display:block;font-family:Unbounded,sans-serif;font-size:20px;color:#fff;line-height:1.2}
+.sc-facts span{font-size:12px;color:var(--muted)}
+.pane-godot .sc-facts b{background:linear-gradient(90deg,#a5d8ff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pane-html .sc-facts b{background:linear-gradient(90deg,#fdba74,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc-body .note{margin-top:20px}
+.sc-body .progress-head{margin-top:auto;padding-top:24px}
+.bar-godot span{background:linear-gradient(90deg,#478cbf,#22d3ee)!important;box-shadow:0 0 16px rgba(34,211,238,.6)!important}
+.bar-html span{background:linear-gradient(90deg,#f97316,var(--violet))!important;box-shadow:0 0 16px rgba(249,115,22,.55)!important}
+
+/* Фичи */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.feat{padding:22px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.025);transition:border-color .3s,background .3s,transform .4s var(--ease)}
+.feat:hover{transform:translateY(-4px);border-color:rgba(71,140,191,.5);background:rgba(71,140,191,.06)}
+.feat .fi{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,rgba(71,140,191,.3),rgba(34,211,238,.18));border:1px solid rgba(255,255,255,.1);margin-bottom:14px}
+.feat h4{font-family:Unbounded,sans-serif;font-size:15px;font-weight:600;color:#fff;line-height:1.35}
+.feat p{margin-top:8px;font-size:14px;color:var(--muted)}
+
+/* Коллекция ОС */
+.os-wall{display:grid;grid-template-columns:1fr 1.5fr;gap:0;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:rgba(13,13,21,.85)}
+.os-info{padding:34px;display:flex;flex-direction:column;justify-content:center}
+.os-info h4{font-family:Unbounded,sans-serif;font-size:clamp(1.3rem,2.6vw,1.8rem);color:#fff;line-height:1.2}
+.os-info h4 em{font-style:normal;background:linear-gradient(90deg,#a5d8ff,#22d3ee,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.os-info p{margin-top:12px;color:var(--muted);font-size:15px}
+.os-fam{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none}
+.os-fam li{padding:7px 12px;border-radius:12px;font-size:13px;color:#e4e4e7;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.os-fam li b{color:#22d3ee;margin-right:4px}
+.os-shot{position:relative;border:0;padding:0;background:#000;cursor:zoom-in;overflow:hidden}
+.os-shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.os-shot:hover img{transform:scale(1.03)}
+.os-shot span{position:absolute;right:14px;bottom:14px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;background:rgba(10,10,15,.7);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(8px)}
+.pane .shots .shot:hover{border-color:var(--hl,rgba(139,92,246,.6))}
+.shots-3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.shots-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.shots-3{grid-template-columns:1fr}}
+.pane-godot{--hl:rgba(34,211,238,.6)}
+.pane-html{--hl:rgba(249,115,22,.6)}
+
+/* Тизер в «Играх в разработке» */
+.teaser{grid-column:1/-1;display:flex;align-items:center;gap:24px;padding:22px 26px;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(100deg,rgba(71,140,191,.14),rgba(139,92,246,.1) 50%,rgba(249,115,22,.08));transition:transform .4s var(--ease),border-color .3s}
+.teaser:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.45)}
+.teaser img{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;flex-shrink:0;border:1px solid rgba(255,255,255,.1)}
+.teaser div{flex:1}
+.teaser small{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#22d3ee}
+.teaser h3{font-family:Unbounded,sans-serif;font-size:19px;color:#fff;margin-top:4px}
+.teaser p{font-size:14px;color:var(--muted);margin-top:4px}
+.teaser .btn{flex-shrink:0}
+
+@media (max-width:1000px){.feats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){
+  .showcase,.os-wall{grid-template-columns:1fr}
+  .sc-media{min-height:0;aspect-ratio:16/9}
+  .sc-media::after{background:linear-gradient(to top,rgba(13,13,21,1),transparent 40%)}
+  .sc-body{padding:26px}
+  .teaser{flex-wrap:wrap}.teaser img{width:100%}
+}
+@media (max-width:560px){
+  .engine-switch{width:100%}.eng{padding:10px 12px;font-size:14px;justify-content:center}
+  .feats{grid-template-columns:1fr}.sc-facts b{font-size:17px}.os-info{padding:24px}
+}
+
 /* Адаптив */
 @media (max-width:900px){
   .games,.features{grid-template-columns:1fr}
@@ -346,7 +458,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);
     <nav class="menu" aria-label="Навигация">
       <a href="#about">О студии</a>
       <a href="#games">Игры в разработке</a>
-      <a href="#video">Видео</a>
+      <a href="#big" class="hot">Большие проекты<b>NEW</b></a>
       <a href="#screens">Скриншоты</a>
       <a href="#contacts">Контакты</a>
     </nav>
@@ -360,6 +472,8 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);
   <nav class="mobile-menu" id="mobileMenu" aria-label="Мобильная навигация">
     <a href="#about">О студии</a>
     <a href="#games">Игры в разработке</a>
+    <a href="#big">Большие проекты</a>
+    <a href="#screens">Скриншоты</a>
     <a href="#contacts">Контакты</a>
     <a href="#contacts" class="btn btn-primary" style="margin-top:8px;color:#fff">Связаться</a>
   </nav>
@@ -411,7 +525,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Welcome to the New Home</span><em>✦</em><span>Last Bus Run</span><em>✦</em><span>Survivor-like</span><em>✦</em><span>RuStore</span><em>✦</em><span>Зимний раннер</span><em>✦</em><span>Симулятор программиста</span><em>✦</em><span>Мобильные игры с душой</span><em>✦</em><span>Welcome to the New Home</span><em>✦</em><span>Last Bus Run</span><em>✦</em><span>Survivor-like</span><em>✦</em><span>RuStore</span><em>✦</em><span>Зимний раннер</span><em>✦</em><span>Симулятор программиста</span><em>✦</em><span>Мобильные игры с душой</span><em>✦</em></div></div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Welcome to the New Home</span><em>✦</em><span>Last Bus Run</span><em>✦</em><span>Survivor-like</span><em>✦</em><span>RuStore</span><em>✦</em><span>Зимний раннер</span><em>✦</em><span>Progger Simulator</span><em>✦</em><span>Мобильные игры с душой</span><em>✦</em><span>Welcome to the New Home</span><em>✦</em><span>Last Bus Run</span><em>✦</em><span>Survivor-like</span><em>✦</em><span>RuStore</span><em>✦</em><span>Зимний раннер</span><em>✦</em><span>Progger Simulator</span><em>✦</em><span>Мобильные игры с душой</span><em>✦</em></div></div>
 
 <!-- ============ ИГРЫ В РАЗРАБОТКЕ ============ -->
 <section class="block" id="games">
@@ -419,7 +533,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);
     <div class="head reveal">
       <span class="eyebrow">Projects Showcase</span>
       <h2>Игры в разработке</h2>
-      <p class="lead">Над этими тремя проектами мы работаем прямо сейчас. Следите за обновлениями — первые релизы появятся в RuStore.</p>
+      <p class="lead">Над этими проектами мы работаем прямо сейчас. Следите за обновлениями — первые релизы появятся в RuStore.</p>
     </div>
 
     <div class="games">
@@ -462,46 +576,147 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);
         </div>
       </article>
 
-      <!-- ===== Игра 3: Симулятор программиста (широкая карточка с видео) =====
-           Видео: images/devsim-trailer.mp4 (короткая нарезка без звука). Чтобы заменить — положите свой ролик с тем же именем. -->
-      <article class="game game-wide reveal" style="transition-delay:.18s">
-        <div class="game-glow"></div>
-        <div class="game-inner"><div class="glare"></div>
-          <div class="poster">
-            <video src="images/devsim-trailer.mp4" poster="images/devsim-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Геймплей игры Симулятор программиста"></video>
-            <span class="status st-beta"><i></i>Бета • HTML-версия</span>
-            <span class="play-tag">▶ Геймплей</span>
-          </div>
-          <div class="game-body">
-            <span class="genre">Симулятор / Тайкун</span>
-            <h3>Симулятор программиста</h3>
-            <p class="game-desc">Начните карьеру джуниором с парой десятков долларов и старым компьютером. Берите заказы на фриланс-бирже, пишите код в редакторе, ставьте «Пингвин Linux» и драйверы, собирайте и прокачивайте свой ПК, следите за энергией и репутацией — и пробивайтесь от Junior к вершине.</p>
-            <div class="note">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-              <span>Сейчас игра сделана в HTML-формате как бета-версия. Совсем скоро начнётся её перенос на Godot.</span>
-            </div>
-            <div class="progress-head"><span>Прогресс разработки</span><b>75%</b></div>
-            <div class="bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><span data-progress="75"></span></div>
-          </div>
+      <!-- ===== Тизер: Симулятор программиста переехал в «Большие проекты» ===== -->
+      <a href="#big" class="teaser reveal" style="transition-delay:.18s">
+        <img src="images/progger-room.jpg" alt="Progger Simulator — комната программиста" loading="lazy">
+        <div>
+          <small>Большой проект</small>
+          <h3>Симулятор программиста / Progger Simulator</h3>
+          <p>HTML-бета и новая 3D-версия на Godot — всё в отдельном разделе.</p>
         </div>
-      </article>
+        <span class="btn btn-ghost">Смотреть →</span>
+      </a>
 
     </div>
   </div>
 </section>
 
 
-
-<!-- ============ ВИДЕО ГЕЙМПЛЕЯ (плеер) ============
-     Файл: images/devsim-gameplay.mp4. Эпизоды — кнопки class="chap", data-t = секунда начала. -->
-<section class="block" id="video" style="padding-top:0">
+<!-- ============ БОЛЬШИЕ ПРОЕКТЫ ============
+     Переключатель HTML / Godot. Панели: .pane-html и .pane-godot.
+     Скриншоты Godot-версии: images/progger-*.jpg, HTML-версии: images/devsim-*.jpg -->
+<section class="block" id="big" data-mode="godot">
+  <div class="big-bg"></div>
   <div class="container">
-    <div class="head reveal">
-      <span class="eyebrow">Видео</span>
-      <h2>Геймплей <span class="grad-text">«Симулятора программиста»</span></h2>
-      <p class="lead">Полная запись прохождения бета-версии (HTML). Включайте звук и переходите к нужному эпизоду.</p>
+    <div class="big-head reveal">
+      <div class="head">
+        <span class="eyebrow">Большие проекты</span>
+        <h2>Симулятор <span class="grad-text">программиста</span></h2>
+        <p class="lead">Наш самый крупный проект. Игра родилась как HTML-бета, а теперь переезжает на Godot и становится полноценной 3D-игрой для смартфонов. Переключайте версии и сравнивайте.</p>
+      </div>
+      <div class="engine-switch" id="engineSwitch" data-mode="godot" role="tablist" aria-label="Версия игры">
+        <span class="knob" aria-hidden="true"></span>
+        <button type="button" class="eng" data-mode="html" role="tab" aria-selected="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>
+          <span>HTML<small>бета-версия</small></span>
+        </button>
+        <button type="button" class="eng" data-mode="godot" role="tab" aria-selected="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="4"/><circle cx="9" cy="12.5" r="1.6"/><circle cx="15" cy="12.5" r="1.6"/><path d="M7 7l-1-3M17 7l1-3M10 16.5h4"/></svg>
+          <span>Godot<small>новая 3D-версия</small></span>
+        </button>
+      </div>
     </div>
-    <div class="player-wrap reveal">
+
+    <!-- ========== ПАНЕЛЬ: GODOT ========== -->
+    <div class="pane pane-godot on" id="pane-godot" role="tabpanel">
+      <article class="showcase">
+        <div class="sc-media" data-zoom="images/progger-room.jpg" data-caption="Progger Simulator — 3D-комната программиста">
+          <img src="images/progger-room.jpg" alt="Progger Simulator: 3D-комната с ретро-компьютером" loading="lazy">
+        </div>
+        <div class="sc-body">
+          <div class="sc-tags">
+            <span class="tag tag-godot tag-live"><i></i>В разработке • Godot 4</span>
+            <span class="tag">📱 Android</span>
+          </div>
+          <h3>Progger Simulator</h3>
+          <p class="sc-alt">Симулятор программиста — версия на Godot</p>
+          <p class="sc-desc">Начните карьеру стажёром с 5 000 ₽ и старым «пузатым» монитором. Сидите в уютной 3D-комнате, берите заказы на фрилансе, печатайте код по сенсорной клавиатуре, ставьте драйверы, меняйте операционки, закупайтесь железом у Егорыча — и копите на мечту в 500 миллионов.</p>
+          <div class="sc-facts">
+            <div><b>3D</b><span>комната и ПК</span></div>
+            <div><b>40</b><span>операционных систем</span></div>
+            <div><b>500 млн</b><span>мечта игрока</span></div>
+          </div>
+          <div class="progress-head"><span>Перенос на Godot</span><b>В процессе</b></div>
+          <div class="bar bar-godot"><span data-progress="35"></span></div>
+        </div>
+      </article>
+
+      <div class="feats">
+        <div class="feat"><div class="fi">🖥️</div><h4>Живая 3D-комната</h4><p>Стол, чайник, лампа, календарь на стене — с рабочим местом можно взаимодействовать.</p></div>
+        <div class="feat"><div class="fi">⌨️</div><h4>Код пальцами</h4><p>Тапайте по 3D-клавиатуре — каждое нажатие пишет код, а без видеодрайвера всё тормозит.</p></div>
+        <div class="feat"><div class="fi">🧓</div><h4>Магазин у Егорыча</h4><p>Ворчливый хозяин с 1991 года: железо, системы на дисках, мелочи для дома и скупка старья.</p></div>
+        <div class="feat"><div class="fi">📋</div><h4>Задания и дни</h4><p>Пошаговые квесты с наградами, энергия, чай, сон и календарь карьеры по дням.</p></div>
+      </div>
+
+      <h3 class="pane-sub">Коллекция операционных систем</h3>
+      <div class="os-wall">
+        <div class="os-info">
+          <h4>От Shindows 1.0 <br>до <em>Finyx Neon 2030</em></h4>
+          <p>Каждая система выглядит и ощущается по-своему: свой «Пуск», панель задач, обои и шрифты. Покупайте диски у Егорыча и ставьте на свой ПК.</p>
+          <ul class="os-fam">
+            <li><b>13</b>Shindows</li>
+            <li><b>7</b>Finyx</li>
+            <li><b>5</b>PearOS</li>
+            <li>КвантОС</li>
+            <li>Debiyan</li>
+            <li>и другие</li>
+          </ul>
+        </div>
+        <button type="button" class="os-shot" data-zoom="images/progger-os.jpg" data-caption="Коллекция операционных систем в Progger Simulator">
+          <img src="images/progger-os.jpg" alt="Сетка из 40 операционных систем игры" loading="lazy">
+          <span>⤢ Открыть все</span>
+        </button>
+      </div>
+
+      <h3 class="pane-sub">Скриншоты Godot-версии</h3>
+      <div class="shots shots-3" data-gallery>
+        <button type="button" class="shot wide" data-src="images/progger-editor.jpg" data-caption="Редактор кода и 3D-клавиатура"><img src="images/progger-editor.jpg" alt="Редактор кода и 3D-клавиатура" loading="lazy"><span>Редактор кода и 3D-клавиатура</span></button>
+        <button type="button" class="shot" data-src="images/progger-tasks.jpg" data-caption="Список заданий с наградами"><img src="images/progger-tasks.jpg" alt="Список заданий с наградами" loading="lazy"><span>Список заданий</span></button>
+        <button type="button" class="shot" data-src="images/progger-shop.jpg" data-caption="Магазин у Егорыча"><img src="images/progger-shop.jpg" alt="Магазин у Егорыча" loading="lazy"><span>Магазин у Егорыча</span></button>
+        <button type="button" class="shot" data-src="images/progger-calendar.jpg" data-caption="Календарь: 1-й день карьеры"><img src="images/progger-calendar.jpg" alt="Календарь карьеры" loading="lazy"><span>Календарь карьеры</span></button>
+        <button type="button" class="shot" data-src="images/progger-finyx.jpg" data-caption="Finyx Mint — меню приложений"><img src="images/progger-finyx.jpg" alt="Finyx Mint" loading="lazy"><span>Finyx Mint</span></button>
+        <button type="button" class="shot" data-src="images/progger-debiyan.jpg" data-caption="Debiyan 13 «Трикси»"><img src="images/progger-debiyan.jpg" alt="Debiyan 13" loading="lazy"><span>Debiyan 13 «Трикси»</span></button>
+      </div>
+    </div>
+
+    <!-- ========== ПАНЕЛЬ: HTML (бета) ========== -->
+    <div class="pane pane-html" id="pane-html" role="tabpanel">
+      <article class="showcase">
+        <div class="sc-media" data-zoom="images/devsim-poster.jpg" data-caption="Симулятор программиста — HTML-бета">
+          <video src="images/devsim-trailer.mp4" poster="images/devsim-poster.jpg" muted loop playsinline preload="none" aria-label="Геймплей HTML-версии"></video>
+        </div>
+        <div class="sc-body">
+          <div class="sc-tags">
+            <span class="tag tag-html"><i></i>Бета • HTML5 / JavaScript</span>
+            <span class="tag">🌐 Браузер</span>
+          </div>
+          <h3>Симулятор программиста</h3>
+          <p class="sc-alt">Первая версия — играется прямо в браузере</p>
+          <p class="sc-desc">Начните карьеру джуниором со старым компьютером. Берите заказы на фриланс-бирже, пишите код в редакторе, ставьте «Пингвин Linux» и драйверы, собирайте и прокачивайте свой ПК, следите за энергией и репутацией — и пробивайтесь от Junior к вершине.</p>
+          <div class="note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+            <span>Эта версия — прототип, на котором обкатывались все механики. Сейчас игра переносится на Godot.</span>
+          </div>
+          <div class="progress-head"><span>Готовность беты</span><b>75%</b></div>
+          <div class="bar bar-html"><span data-progress="75"></span></div>
+        </div>
+      </article>
+
+      <h3 class="pane-sub">Скриншоты HTML-версии</h3>
+      <div class="shots" data-gallery>
+        <button type="button" class="shot" data-src="images/devsim-room.jpg" data-caption="Рабочее место программиста"><img src="images/devsim-room.jpg" alt="Рабочее место программиста" loading="lazy"><span>Рабочее место программиста</span></button>
+        <button type="button" class="shot" data-src="images/devsim-editor.jpg" data-caption="Редактор кода"><img src="images/devsim-editor.jpg" alt="Редактор кода" loading="lazy"><span>Редактор кода</span></button>
+        <button type="button" class="shot" data-src="images/devsim-v1000.jpg" data-caption="Сборка ПК"><img src="images/devsim-v1000.jpg" alt="Сборка ПК" loading="lazy"><span>Сборка ПК</span></button>
+        <button type="button" class="shot" data-src="images/devsim-drivers.jpg" data-caption="Диспетчер устройств"><img src="images/devsim-drivers.jpg" alt="Диспетчер устройств" loading="lazy"><span>Диспетчер устройств</span></button>
+        <button type="button" class="shot" data-src="images/devsim-install.jpg" data-caption="Установка «Пингвин Linux»"><img src="images/devsim-install.jpg" alt="Установка «Пингвин Linux»" loading="lazy"><span>Установка «Пингвин Linux»</span></button>
+        <button type="button" class="shot" data-src="images/devsim-desktop.jpg" data-caption="Рабочий стол"><img src="images/devsim-desktop.jpg" alt="Рабочий стол" loading="lazy"><span>Рабочий стол</span></button>
+        <button type="button" class="shot" data-src="images/devsim-v120.jpg" data-caption="Магазин комплектующих"><img src="images/devsim-v120.jpg" alt="Магазин комплектующих" loading="lazy"><span>Магазин комплектующих</span></button>
+        <button type="button" class="shot" data-src="images/devsim-v400.jpg" data-caption="Выбор программы"><img src="images/devsim-v400.jpg" alt="Выбор программы" loading="lazy"><span>Выбор программы</span></button>
+      </div>
+
+      <!-- Видео геймплея HTML-версии. Файл: images/devsim-gameplay.mp4. Эпизоды — кнопки class="chap", data-t = секунда начала. -->
+      <h3 class="pane-sub" id="video">Полный геймплей HTML-версии</h3>
+      <div class="player-wrap">
       <div class="player" id="player">
         <video id="pv" src="images/devsim-gameplay.mp4" poster="images/devsim-poster.jpg" preload="metadata" playsinline></video>
         <button type="button" class="p-big" id="pBig" aria-label="Смотреть"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5z"/></svg></button>
@@ -524,13 +739,16 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);
         <p class="chap-title">Эпизоды</p>
         <button type="button" class="chap" data-t="0"><b>0:00</b>Начало карьеры</button><button type="button" class="chap" data-t="30"><b>0:30</b>Рабочий стол</button><button type="button" class="chap" data-t="120"><b>2:00</b>Магазин</button><button type="button" class="chap" data-t="200"><b>3:20</b>Сборка ПК</button><button type="button" class="chap" data-t="400"><b>6:40</b>Редактор кода</button><button type="button" class="chap" data-t="500"><b>8:20</b>Выбор программы</button><button type="button" class="chap" data-t="800"><b>13:20</b>Видеокарты</button><button type="button" class="chap" data-t="900"><b>15:00</b>Новое рабочее место</button><button type="button" class="chap" data-t="1000"><b>16:40</b>Апгрейд ПК</button>
       </div>
+      </div>
     </div>
+
   </div>
 </section>
 
 <!-- ============ СКРИНШОТЫ ============
      Чтобы добавить скриншот: положите файл в images/ и скопируйте строку <button class="shot" ...>,
-     поменяв data-src, src и подпись. data-game="lbr" — Last Bus Run, data-game="nh" — Welcome to the New Home. -->
+     поменяв data-src, src и подпись. data-game="lbr" — Last Bus Run, data-game="nh" — Welcome to the New Home.
+     Скриншоты «Симулятора программиста» — в секции «Большие проекты» выше. -->
 <section class="block" id="screens" style="padding-top:0">
   <div class="container">
     <div class="head reveal">
@@ -541,7 +759,6 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);
     <div class="tabs reveal" role="tablist">
       <button type="button" class="tab active" data-tab="lbr" role="tab">Last Bus Run</button>
       <button type="button" class="tab" data-tab="nh" role="tab">Welcome to the New Home</button>
-      <button type="button" class="tab" data-tab="dev" role="tab">Симулятор программиста</button>
     </div>
     <div class="shots reveal" id="shots">
       <button type="button" class="shot" data-game="lbr" data-src="images/lbr-bus.jpg" data-caption="Маршрутка № 42 уже близко"><img src="images/lbr-bus.jpg" alt="Маршрутка № 42 уже близко" loading="lazy"><span>Маршрутка № 42 уже близко</span></button>
@@ -556,14 +773,6 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);
       <button type="button" class="shot" data-game="nh" data-src="images/nh-play.jpg" data-caption="Арена в новом доме"><img src="images/nh-play.jpg" alt="Арена в новом доме" loading="lazy"><span>Арена в новом доме</span></button>
       <button type="button" class="shot" data-game="nh" data-src="images/nh-story.jpg" data-caption="Сюжетное вступление"><img src="images/nh-story.jpg" alt="Сюжетное вступление" loading="lazy"><span>Сюжетное вступление</span></button>
       <button type="button" class="shot" data-game="nh" data-src="images/nh-shop.jpg" data-caption="Магазин оружия"><img src="images/nh-shop.jpg" alt="Магазин оружия" loading="lazy"><span>Магазин оружия</span></button>
-      <button type="button" class="shot" data-game="dev" data-src="images/devsim-room.jpg" data-caption="Рабочее место программиста"><img src="images/devsim-room.jpg" alt="Рабочее место программиста" loading="lazy"><span>Рабочее место программиста</span></button>
-      <button type="button" class="shot" data-game="dev" data-src="images/devsim-editor.jpg" data-caption="Редактор кода"><img src="images/devsim-editor.jpg" alt="Редактор кода" loading="lazy"><span>Редактор кода</span></button>
-      <button type="button" class="shot" data-game="dev" data-src="images/devsim-v1000.jpg" data-caption="Сборка ПК"><img src="images/devsim-v1000.jpg" alt="Сборка ПК" loading="lazy"><span>Сборка ПК</span></button>
-      <button type="button" class="shot" data-game="dev" data-src="images/devsim-drivers.jpg" data-caption="Диспетчер устройств"><img src="images/devsim-drivers.jpg" alt="Диспетчер устройств" loading="lazy"><span>Диспетчер устройств</span></button>
-      <button type="button" class="shot" data-game="dev" data-src="images/devsim-install.jpg" data-caption="Установка «Пингвин Linux»"><img src="images/devsim-install.jpg" alt="Установка «Пингвин Linux»" loading="lazy"><span>Установка «Пингвин Linux»</span></button>
-      <button type="button" class="shot" data-game="dev" data-src="images/devsim-desktop.jpg" data-caption="Рабочий стол"><img src="images/devsim-desktop.jpg" alt="Рабочий стол" loading="lazy"><span>Рабочий стол</span></button>
-      <button type="button" class="shot" data-game="dev" data-src="images/devsim-v120.jpg" data-caption="Магазин комплектующих"><img src="images/devsim-v120.jpg" alt="Магазин комплектующих" loading="lazy"><span>Магазин комплектующих</span></button>
-      <button type="button" class="shot" data-game="dev" data-src="images/devsim-v400.jpg" data-caption="Выбор программы"><img src="images/devsim-v400.jpg" alt="Выбор программы" loading="lazy"><span>Выбор программы</span></button>
     </div>
   </div>
 </section>
@@ -649,6 +858,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);
       <nav class="foot-nav">
         <a href="#about">О студии</a>
         <a href="#games">Игры в разработке</a>
+        <a href="#big">Большие проекты</a>
         <a href="#contacts">Контакты</a>
         <a href="privacy.html">Конфиденциальность</a>
       </nav>
@@ -741,33 +951,73 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);
 
 
 
-  /* Галерея: вкладки и лайтбокс */
-  var shots = Array.prototype.slice.call(document.querySelectorAll(".shot"));
+  /* Галерея: вкладки */
+  var mainShots = Array.prototype.slice.call(document.querySelectorAll("#shots .shot"));
   function showTab(name) {
-    document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("active", t.dataset.tab === name); });
+    document.querySelectorAll("#screens .tab").forEach(function (t) { t.classList.toggle("active", t.dataset.tab === name); });
     var first = true;
-    shots.forEach(function (sh) {
+    mainShots.forEach(function (sh) {
       var on = sh.dataset.game === name;
       sh.classList.toggle("hidden", !on);
       sh.classList.toggle("wide", on && first);
       if (on) { first = false; sh.style.animation = "none"; void sh.offsetWidth; sh.style.animation = ""; }
     });
   }
-  document.querySelectorAll(".tab").forEach(function (t) { t.addEventListener("click", function () { showTab(t.dataset.tab); }); });
+  document.querySelectorAll("#screens .tab").forEach(function (t) { t.addEventListener("click", function () { showTab(t.dataset.tab); }); });
   showTab("lbr");
-  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap"), cur = 0;
-  function visibleShots() { return shots.filter(function (x) { return !x.classList.contains("hidden"); }); }
-  function openLb(i) { var v = visibleShots(); cur = (i + v.length) % v.length; lbImg.src = v[cur].dataset.src; lbImg.alt = lbCap.textContent = v[cur].dataset.caption; lb.classList.add("open"); document.body.classList.add("lock"); }
+
+  /* Лайтбокс: листает картинки той галереи, по которой кликнули */
+  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap"), cur = 0, list = [];
+  function show() { var it = list[cur]; lbImg.src = it.src; lbImg.alt = lbCap.textContent = it.cap; }
+  function openLb(items, i) { list = items; cur = (i + list.length) % list.length; show(); lb.classList.add("open"); document.body.classList.add("lock"); }
+  function step(d) { if (!list.length) return; cur = (cur + d + list.length) % list.length; show(); }
   function closeLb() { lb.classList.remove("open"); document.body.classList.remove("lock"); }
-  shots.forEach(function (sh) { sh.addEventListener("click", function () { openLb(visibleShots().indexOf(sh)); }); });
+  function itemsOf(container) {
+    return Array.prototype.slice.call(container.querySelectorAll(".shot")).filter(function (x) { return !x.classList.contains("hidden"); })
+      .map(function (x) { return { el: x, src: x.dataset.src, cap: x.dataset.caption }; });
+  }
+  document.querySelectorAll("#shots, [data-gallery]").forEach(function (g) {
+    g.addEventListener("click", function (e) {
+      var sh = e.target.closest(".shot"); if (!sh) return;
+      var items = itemsOf(g), i = 0;
+      items.forEach(function (it, k) { if (it.el === sh) i = k; });
+      openLb(items, i);
+    });
+  });
+  document.querySelectorAll("[data-zoom]").forEach(function (el) {
+    el.addEventListener("click", function () { openLb([{ src: el.dataset.zoom, cap: el.dataset.caption }], 0); });
+  });
   lb.addEventListener("click", function (e) {
     var a = e.target.getAttribute("data-lb");
-    if (a === "prev") openLb(cur - 1); else if (a === "next") openLb(cur + 1); else if (a === "close" || e.target === lb) closeLb();
+    if (a === "prev") step(-1); else if (a === "next") step(1); else if (a === "close" || e.target === lb) closeLb();
   });
   document.addEventListener("keydown", function (e) {
     if (!lb.classList.contains("open")) return;
-    if (e.key === "Escape") closeLb(); if (e.key === "ArrowLeft") openLb(cur - 1); if (e.key === "ArrowRight") openLb(cur + 1);
+    if (e.key === "Escape") closeLb(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1);
   });
+
+  /* Большие проекты: переключатель HTML / Godot (запоминается в адресе: #big-html / #big-godot) */
+  (function () {
+    var big = document.getElementById("big"), sw = document.getElementById("engineSwitch");
+    if (!big || !sw) return;
+    var pv = document.getElementById("pv"), teaserVid = document.querySelector(".pane-html .sc-media video");
+    function setMode(m, push) {
+      big.dataset.mode = sw.dataset.mode = m;
+      sw.querySelectorAll(".eng").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.mode === m); });
+      document.querySelectorAll("#big .pane").forEach(function (p) { p.classList.toggle("on", p.id === "pane-" + m); });
+      document.querySelectorAll("#pane-" + m + " [data-progress]").forEach(function (b) { b.style.width = "0"; void b.offsetWidth; b.style.width = b.dataset.progress + "%"; });
+      if (m === "html") { if (teaserVid) teaserVid.play().catch(function () {}); }
+      else { if (teaserVid) teaserVid.pause(); if (pv && !pv.paused) pv.pause(); }
+      if (push && history.replaceState) history.replaceState(null, "", "#big-" + m);
+    }
+    sw.querySelectorAll(".eng").forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode, true); }); });
+    function fromHash() {
+      var h = location.hash;
+      if (h === "#big-html" || h === "#video") { setMode("html"); big.scrollIntoView(); }
+      else if (h === "#big-godot") { setMode("godot"); big.scrollIntoView(); }
+    }
+    fromHash(); window.addEventListener("hashchange", fromHash);
+  })();
 
 
   /* Видеоплеер */
@@ -822,6 +1072,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);
     function wake() { pl.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(function () { pl.classList.add("idle"); }, 2500); }
     pl.addEventListener("mousemove", wake); pl.addEventListener("touchstart", wake, { passive: true });
     document.addEventListener("keydown", function (e) {
+      if (!pl.offsetParent) return;
       var r = pl.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
       if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
       if (e.code === "Space" && !document.querySelector(".lightbox.open")) { e.preventDefault(); toggle(); }
