@@ -1,21 +1,30 @@
-САЙТ AlexGameDev
+САЙТ AlexGameDev — многостраничная версия
 
-Запуск: откройте index.html двойным кликом.
+Запуск: откройте index.html двойным кликом (или задеплойте папку на Vercel).
 
-Файлы:
-  index.html    — главная страница
-  privacy.html  — политика конфиденциальности (эту ссылку давайте RuStore / VK Рекламе)
-  images/       — скриншоты игр
+Страницы (каждая вкладка — отдельный файл):
+  index.html              — Главная
+  projects.html           — Проекты (все игры)
+    progger-simulator.html  — Progger Simulator (скоро в RuStore; переключатель Godot / HTML-бета)
+    last-bus-run.html       — Last Bus Run (скоро в RuStore)
+    new-home.html           — Welcome to the New Home (стадия отладки)
+  about.html              — О студии
+  contacts.html           — Контакты
+  privacy.html            — Политика конфиденциальности (эту ссылку давайте RuStore / VK Рекламе)
 
-Деплой на Vercel: загрузите всю эту папку на vercel.com -> Add New -> Project -> Deploy.
-Ссылка на политику будет: https://ваш-сайт.vercel.app/privacy.html
+В меню «Проекты» — выпадающий список из трёх игр (на телефоне — три подпункта в меню).
+На страницах игр под заголовком — вкладки для быстрого перехода между играми.
 
-Скриншоты: положите новый файл в images/ и поменяйте путь в index.html
-(в коде есть комментарии, где это сделать).
+Общие файлы:
+  assets/style.css — стили всех страниц
+  assets/site.js   — анимации, меню, галереи, видеоплеер
+  images/          — скриншоты (progger-*.jpg — Beta 1.3, progger-os.jpg — все 31 система)
 
-БОЛЬШИЕ ПРОЕКТЫ (секция id="big")
-  Симулятор программиста с переключателем HTML / Godot.
-  Скриншоты Godot-версии: images/progger-*.jpg
-  Скриншоты HTML-версии:  images/devsim-*.jpg (+ видео devsim-*.mp4)
-  Прямые ссылки на версию: index.html#big-godot  и  index.html#big-html
-  Прогресс переноса на Godot: в index.html найдите data-progress="35" и поменяйте число.
+Статусы и прогресс меняются прямо в HTML страницы игры:
+  «Скоро в RuStore» — class="status st-soon" / class="tag tag-soon"
+  «Стадия отладки»  — class="status st-debug" / class="tag tag-debug"
+  Прогресс-бар: data-progress="90" (и число рядом в <b>…%</b>)
+
+Ссылка на политику после деплоя: https://ваш-сайт.vercel.app/privacy.html
+Старые ссылки вида index.html#big-godot теперь ведут на главную; новая ссылка на версию игры:
+  progger-simulator.html#godot  и  progger-simulator.html#html

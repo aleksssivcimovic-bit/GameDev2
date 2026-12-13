@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>О студии — AlexGameDev</title>
+<meta name="description" content="AlexGameDev — независимая студия мобильных игр из Караганды.">
+<meta name="theme-color" content="#0A0A0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230A0A0F'/%3E%3Cpath d='M20 22h24c6 0 10 5 11 12l1 8c.5 4-4 6-7 3l-5-5H20l-5 5c-3 3-7.5 1-7-3l1-8c1-7 5-12 11-12z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="scrollbar"></div>
+<header id="header">
+  <div class="container nav">
+    <a href="index.html" class="logo" aria-label="AlexGameDev — на главную">
+      <span class="logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="2" y1="7" x2="22" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
+          <path d="M7.5 7h9c2.3 0 3.9 1.8 4.3 4.4l.5 3.6c.3 1.9-1.9 3-3.3 1.6L16 14.6H8l-2 2c-1.4 1.4-3.6.3-3.3-1.6l.5-3.6C3.6 8.8 5.2 7 7.5 7Z" stroke="url(#lg)" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M7 10.2v2.6M5.7 11.5h2.6" stroke="url(#lg)" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="15.6" cy="10.6" r=".9" fill="#8B5CF6"/><circle cx="17.6" cy="12.4" r=".9" fill="#3B82F6"/>
+        </svg>
+      </span>
+      <span class="logo-text">Alex<span class="grad-text">GameDev</span></span>
+    </a>
+    <nav class="menu" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <div class="dd" id="ddProjects">
+        <button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false">Проекты <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg></button>
+        <div class="dd-menu" role="menu"><a href="progger-simulator.html"><img src="images/progger-room.jpg" alt=""><span>Progger Simulator<small>Симулятор программиста • скоро в RuStore</small></span></a><a href="last-bus-run.html"><img src="images/lbr-menu.jpg" alt=""><span>Last Bus Run<small>Зимний раннер • скоро в RuStore</small></span></a><a href="new-home.html"><img src="images/nh-battle.jpg" alt=""><span>Welcome to the New Home<small>Survivor-like • отладка</small></span></a><a class="dd-all" href="projects.html">Все проекты →</a></div>
+      </div>
+      <a href="about.html" class="cur">О студии</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+    <div style="display:flex;gap:12px;align-items:center">
+      <a href="contacts.html" class="btn btn-primary">Связаться</a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Мобильная навигация">
+    <a href="index.html">Главная</a>
+    <a href="projects.html">Проекты</a>
+    <a class="sub" href="progger-simulator.html">Progger Simulator</a><a class="sub" href="last-bus-run.html">Last Bus Run</a><a class="sub" href="new-home.html">Welcome to the New Home</a>
+    <a href="about.html" class="cur">О студии</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="contacts.html" class="btn btn-primary" style="margin-top:8px;color:#fff">Связаться</a>
+  </nav>
+</header>
+<main id="top">
+<section class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Главная</a><span>/</span><span>О студии</span></div>
+    <h1>Маленькая студия — <span class="grad-text">большие идеи</span></h1>
+    <p class="lead">AlexGameDev — независимая студия из Казахстана. Мы создаём мобильные игры, в которые приятно играть по пять минут в автобусе и по часу вечером дома.</p>
+    
+  </div>
+</section><section class="block tight" id="about">
+  <div class="about-glow"></div>
+  <div class="container">
+    <div class="features">
+      <div class="glass feature reveal spot">
+        <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
+        <h3>Уникальный геймплей</h3>
+        <p>Каждая игра строится вокруг одной яркой идеи и понятной механики, в которую хочется возвращаться снова и снова.</p>
+      </div>
+      <div class="glass feature reveal spot" style="transition-delay:.1s">
+        <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3M9 9.5l2 2 4-4"/></svg></div>
+        <h3>Оптимизация под любые устройства</h3>
+        <p>Плавная работа и бережный расход батареи — даже на недорогих смартфонах на Android.</p>
+      </div>
+      <div class="glass feature reveal spot" style="transition-delay:.2s">
+        <div class="f-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <h3>Сделано в Казахстане</h3>
+        <p>Независимая студия из Караганды. Делаем игры с вниманием к деталям и уважением к игроку.</p>
+      </div>
+    </div>
+
+    <div class="glass tech reveal spot">
+      <div>
+        <h3>Технологии</h3>
+        <p>Инструменты, на которых построены наши игры.</p>
+      </div>
+      <ul class="chips">
+        <li><b>HTML5 / JavaScript</b><small>Бета симулятора</small></li>
+        <li><b>Godot Engine</b><small>Игровой движок</small></li>
+        <li><b>GDScript</b><small>Логика и геймплей</small></li>
+        <li><b>RuStore SDK</b><small>Публикация и обновления</small></li>
+        <li><b>VK Ads SDK</b><small>Монетизация</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+</main>
+<footer id="contacts" style="padding-top:40px">
+  <div class="container">
+    <div class="foot-bottom" style="margin-top:0">
+      <a href="index.html" class="logo"><span class="logo-text">Alex<span class="grad-text">GameDev</span></span></a>
+      <nav class="foot-nav">
+        <a href="index.html">Главная</a>
+        <a href="projects.html">Проекты</a>
+        <a href="progger-simulator.html">Progger Simulator</a>
+        <a href="last-bus-run.html">Last Bus Run</a>
+        <a href="new-home.html">Welcome to the New Home</a>
+        <a href="about.html">О студии</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="privacy.html">Конфиденциальность</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 AlexGameDev • ИП Шнаров А.Ю. Все права защищены.</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <i><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3 3 7-7"/></svg></i>
+  <span id="toastText">Email скопирован в буфер обмена</span>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+  <button type="button" class="lb-btn lb-close" data-lb="close" aria-label="Закрыть">&times;</button>
+  <button type="button" class="lb-btn lb-prev" data-lb="prev" aria-label="Предыдущий">&#8249;</button>
+  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lb-btn lb-next" data-lb="next" aria-label="Следующий">&#8250;</button>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

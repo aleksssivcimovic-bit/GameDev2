@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to the New Home — в отладке | AlexGameDev</title>
+<meta name="description" content="Welcome to the New Home — survivor-like про котика против бытовой техники. Игра в стадии отладки.">
+<meta name="theme-color" content="#0A0A0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230A0A0F'/%3E%3Cpath d='M20 22h24c6 0 10 5 11 12l1 8c.5 4-4 6-7 3l-5-5H20l-5 5c-3 3-7.5 1-7-3l1-8c1-7 5-12 11-12z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="scrollbar"></div>
+<header id="header">
+  <div class="container nav">
+    <a href="index.html" class="logo" aria-label="AlexGameDev — на главную">
+      <span class="logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="2" y1="7" x2="22" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
+          <path d="M7.5 7h9c2.3 0 3.9 1.8 4.3 4.4l.5 3.6c.3 1.9-1.9 3-3.3 1.6L16 14.6H8l-2 2c-1.4 1.4-3.6.3-3.3-1.6l.5-3.6C3.6 8.8 5.2 7 7.5 7Z" stroke="url(#lg)" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M7 10.2v2.6M5.7 11.5h2.6" stroke="url(#lg)" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="15.6" cy="10.6" r=".9" fill="#8B5CF6"/><circle cx="17.6" cy="12.4" r=".9" fill="#3B82F6"/>
+        </svg>
+      </span>
+      <span class="logo-text">Alex<span class="grad-text">GameDev</span></span>
+    </a>
+    <nav class="menu" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <div class="dd" id="ddProjects">
+        <button type="button" class="dd-btn cur" aria-haspopup="true" aria-expanded="false">Проекты <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg></button>
+        <div class="dd-menu" role="menu"><a href="progger-simulator.html"><img src="images/progger-room.jpg" alt=""><span>Progger Simulator<small>Симулятор программиста • скоро в RuStore</small></span></a><a href="last-bus-run.html"><img src="images/lbr-menu.jpg" alt=""><span>Last Bus Run<small>Зимний раннер • скоро в RuStore</small></span></a><a href="new-home.html" class="cur"><img src="images/nh-battle.jpg" alt=""><span>Welcome to the New Home<small>Survivor-like • отладка</small></span></a><a class="dd-all" href="projects.html">Все проекты →</a></div>
+      </div>
+      <a href="about.html">О студии</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+    <div style="display:flex;gap:12px;align-items:center">
+      <a href="contacts.html" class="btn btn-primary">Связаться</a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Мобильная навигация">
+    <a href="index.html">Главная</a>
+    <a href="projects.html">Проекты</a>
+    <a class="sub" href="progger-simulator.html">Progger Simulator</a><a class="sub" href="last-bus-run.html">Last Bus Run</a><a class="sub cur" href="new-home.html">Welcome to the New Home</a>
+    <a href="about.html">О студии</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="contacts.html" class="btn btn-primary" style="margin-top:8px;color:#fff">Связаться</a>
+  </nav>
+</header>
+<main id="top">
+<section class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Главная</a><span>/</span><a href="projects.html">Проекты</a><span>/</span><span>Welcome to the New Home</span></div>
+    <h1>Welcome to the <span class="grad-text">New Home</span></h1>
+    <p class="lead">Экшен в стиле survivor-like про котика, который отбивается от бытовой техники. Игра в стадии отладки.</p>
+    <div class="proj-tabs" role="tablist"><a href="progger-simulator.html" role="tab"><img src="images/progger-room.jpg" alt="">Progger Simulator</a><a href="last-bus-run.html" role="tab"><img src="images/lbr-menu.jpg" alt="">Last Bus Run</a><a href="new-home.html" role="tab" class="active" aria-selected="true"><img src="images/nh-battle.jpg" alt="">Welcome to the New Home</a></div>
+  </div>
+</section>
+<section class="block tight" id="big">
+  <div class="big-bg nh"></div>
+  <div class="container">
+    <div class="soon-banner debug-banner reveal"><span class="rs">🐞</span><div><b>Стадия отладки</b><p>Игра собрана и проходит тестирование: исправляем ошибки и настраиваем баланс перед публикацией.</p></div></div>
+    <div class="pane pane-nh on">
+      <article class="showcase">
+        <div class="sc-media" data-zoom="images/nh-battle.jpg" data-caption="Welcome to the New Home — волна бытовой техники">
+          <img src="images/nh-battle.jpg" alt="Котик отбивается от бытовой техники" loading="lazy">
+        </div>
+        <div class="sc-body">
+          <div class="sc-tags">
+            <span class="tag tag-debug"><i></i>Отладка (debug)</span>
+            <span class="tag">Godot 4</span>
+            <span class="tag">📱 Android</span>
+          </div>
+          <h3>Welcome to the New Home</h3>
+          <p class="sc-alt">Экшен / арена-шутер (survivor-like)</p>
+          <p class="sc-desc">Бездомный котик наконец находит новый дом — но бытовая техника совсем не рада новому жильцу. Роботы-пылесосы, тостеры и микроволновки нападают целыми волнами, а котик отбивается кошачьей рогаткой, «Дробью-мурлыкой» и «Электро-клубком», копит на супер-удары и прокачивается в магазине.</p>
+          <div class="sc-facts">
+            <div><b>Волны</b><span>бытовой техники</span></div>
+            <div><b>3+</b><span>вида оружия</span></div>
+            <div><b>Супер</b><span>удары</span></div>
+          </div>
+          <div class="progress-head"><span>Отладка</span><b>75%</b></div>
+          <div class="bar bar-debug"><span data-progress="75"></span></div>
+        </div>
+      </article>
+      <h3 class="pane-sub">Скриншоты</h3>
+      <div class="shots" data-gallery>
+        <button type="button" class="shot wide" data-src="images/nh-battle.jpg" data-caption="Волна бытовой техники"><img src="images/nh-battle.jpg" alt="Волна бытовой техники" loading="lazy"><span>Волна бытовой техники</span></button>
+<button type="button" class="shot" data-src="images/nh-play.jpg" data-caption="Арена в новом доме"><img src="images/nh-play.jpg" alt="Арена в новом доме" loading="lazy"><span>Арена в новом доме</span></button>
+<button type="button" class="shot" data-src="images/nh-story.jpg" data-caption="Сюжетное вступление"><img src="images/nh-story.jpg" alt="Сюжетное вступление" loading="lazy"><span>Сюжетное вступление</span></button>
+<button type="button" class="shot" data-src="images/nh-shop.jpg" data-caption="Магазин оружия"><img src="images/nh-shop.jpg" alt="Магазин оружия" loading="lazy"><span>Магазин оружия</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="contacts" style="padding-top:40px">
+  <div class="container">
+    <div class="foot-bottom" style="margin-top:0">
+      <a href="index.html" class="logo"><span class="logo-text">Alex<span class="grad-text">GameDev</span></span></a>
+      <nav class="foot-nav">
+        <a href="index.html">Главная</a>
+        <a href="projects.html">Проекты</a>
+        <a href="progger-simulator.html">Progger Simulator</a>
+        <a href="last-bus-run.html">Last Bus Run</a>
+        <a href="new-home.html">Welcome to the New Home</a>
+        <a href="about.html">О студии</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="privacy.html">Конфиденциальность</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 AlexGameDev • ИП Шнаров А.Ю. Все права защищены.</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <i><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5l3 3 7-7"/></svg></i>
+  <span id="toastText">Email скопирован в буфер обмена</span>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+  <button type="button" class="lb-btn lb-close" data-lb="close" aria-label="Закрыть">&times;</button>
+  <button type="button" class="lb-btn lb-prev" data-lb="prev" aria-label="Предыдущий">&#8249;</button>
+  <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button type="button" class="lb-btn lb-next" data-lb="next" aria-label="Следующий">&#8250;</button>
+</div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
