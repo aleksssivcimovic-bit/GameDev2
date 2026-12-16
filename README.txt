@@ -28,8 +28,8 @@
 Старые ссылки вида index.html#big-godot теперь ведут на главную; новая ссылка на версию игры:
   progger-simulator.html#godot  и  progger-simulator.html#html
 
-ВАЖНО: все картинки и видео лежат ТОЛЬКО в папке images/.
-  Если положить скрин в корень сайта, на страницах он будет «битым».
+ВАЖНО: все картинки лежат В КОРНЕ сайта, рядом с index.html (не в папке images/).
+  Новый скрин просто загружайте в корень и пишите в HTML src="имя-файла.jpg".
 
 Ссылки на RuStore (кнопки «Скачать в RuStore»):
   Last Bus Run      — https://www.rustore.ru/catalog/app/com.alexgame.lastbusrun
@@ -37,7 +37,7 @@
   Статус «Уже в RuStore» — class="status st-out" / class="tag tag-out"
 
 Dead Lanes — скриншоты:
-  Положите файлы в images/ с именами dead-lanes-1.jpg … dead-lanes-8.jpg
+  Положите файлы в корень сайта с именами dead-lanes-1.jpg … dead-lanes-8.jpg
   (1-й — большой: «Две полосы», 2 — «Оборона», 3 — «Бонусы», 4 — «Босс»,
    5 — «Магазин», 6 — «Карта уровней», 7 — «Лаборатория», 8 — «Главное меню»).
   Каких файлов нет — те плитки сами скрываются. Подписи меняются в dead-lanes.html.
