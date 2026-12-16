@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Проекты — AlexGameDev</title>
-<meta name="description" content="Игры студии AlexGameDev: Progger Simulator, Last Bus Run, Welcome to the New Home.">
+<meta name="description" content="Игры студии AlexGameDev: Progger Simulator, Last Bus Run, Dead Lanes, Welcome to the New Home.">
 <meta name="theme-color" content="#0A0A0F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230A0A0F'/%3E%3Cpath d='M20 22h24c6 0 10 5 11 12l1 8c.5 4-4 6-7 3l-5-5H20l-5 5c-3 3-7.5 1-7-3l1-8c1-7 5-12 11-12z' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -505,6 +505,36 @@ a.game{display:block;color:inherit}
 .home-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px;justify-content:center}
 @media (max-width:768px){.page-head{padding:110px 0 28px}.dd{display:none}}
 
+
+/* ===== вышла в RuStore ===== */
+.st-out{border:1px solid rgba(74,222,128,.45);background:rgba(22,163,74,.22);color:#bbf7d0}.st-out i{background:#4ade80;box-shadow:0 0 8px #4ade80}
+.tag-out{color:#bbf7d0;border-color:rgba(74,222,128,.45);background:rgba(22,163,74,.16)}.tag-out i{background:#4ade80;box-shadow:0 0 8px #4ade80}
+.st-zombie{border:1px solid rgba(163,230,53,.4);background:rgba(101,163,13,.18);color:#d9f99d}.st-zombie i{background:#a3e635;animation:blink 1.4s infinite}
+.btn-rs{display:inline-flex;align-items:center;gap:12px;padding:12px 22px 12px 12px;border-radius:16px;background:linear-gradient(135deg,#0077ff,#2563eb);color:#fff;font-weight:700;font-size:15px;box-shadow:0 10px 30px -10px rgba(0,119,255,.9),inset 0 0 0 1px rgba(255,255,255,.15);transition:transform .3s var(--ease),filter .3s}
+.btn-rs:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn-rs .rs-ico{width:36px;height:36px;border-radius:10px;background:#fff;color:#0077ff;display:grid;place-items:center;font:800 13px Unbounded,sans-serif}
+.btn-rs small{display:block;font-size:11px;font-weight:500;opacity:.85;line-height:1.1}
+.btn-rs span{line-height:1.2;text-align:left}
+.sc-body .btn-rs{margin-top:auto;align-self:flex-start}
+.sc-body .rs-row{margin-top:auto;padding-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sc-body .rs-row .btn-rs{margin-top:0}
+.rs-note{font-size:13px;color:var(--muted)}
+.out-banner{border-color:rgba(74,222,128,.4);background:linear-gradient(100deg,rgba(22,163,74,.18),rgba(0,119,255,.12))}
+.out-banner .rs{background:linear-gradient(135deg,#0077ff,#22c55e)}
+.out-banner div{flex:1}
+.zombie-banner{border-color:rgba(163,230,53,.35);background:linear-gradient(100deg,rgba(101,163,13,.16),rgba(220,38,38,.08))}
+.zombie-banner .rs{background:linear-gradient(135deg,#65a30d,#b91c1c)}
+.released{display:flex;align-items:center;gap:10px;margin-top:22px;padding:10px 14px;border-radius:14px;border:1px solid rgba(74,222,128,.3);background:rgba(22,163,74,.1);color:#bbf7d0;font-size:14px;font-weight:600}
+.released i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
+.games-4{grid-template-columns:repeat(2,1fr)}
+@media (max-width:700px){.games-4{grid-template-columns:1fr}.out-banner{flex-wrap:wrap}}
+.big-bg.dl{--pane-a:rgba(101,163,13,.16);--pane-b:rgba(220,38,38,.1)}
+.pane-dl .showcase{--sc-shadow:rgba(101,163,13,.55);--sc-border:linear-gradient(135deg,#a3e635,transparent 45%,#ef4444)}
+.pane-dl .sc-facts b{background:linear-gradient(90deg,#d9f99d,#fca5a5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pane-dl .feat:hover{border-color:rgba(163,230,53,.5);background:rgba(101,163,13,.07)}
+.pane-dl .feat .fi{background:linear-gradient(135deg,rgba(101,163,13,.35),rgba(220,38,38,.2))}
+.shots-empty{padding:40px 24px;text-align:center;border-radius:20px;border:1px dashed rgba(255,255,255,.15);color:var(--muted);grid-column:1/-1}
+.bar-zombie span{background:linear-gradient(90deg,#a3e635,#ef4444)!important;box-shadow:0 0 16px rgba(163,230,53,.5)!important}
 </style>
 </head>
 <body>
@@ -527,7 +557,7 @@ a.game{display:block;color:inherit}
       <a href="index.html">Главная</a>
       <div class="dd" id="ddProjects">
         <button type="button" class="dd-btn cur" aria-haspopup="true" aria-expanded="false">Проекты <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg></button>
-        <div class="dd-menu" role="menu"><a href="progger-simulator.html"><img src="images/progger-room.jpg" alt=""><span>Progger Simulator<small>Симулятор программиста • скоро в RuStore</small></span></a><a href="last-bus-run.html"><img src="images/lbr-menu.jpg" alt=""><span>Last Bus Run<small>Зимний раннер • скоро в RuStore</small></span></a><a href="new-home.html"><img src="images/nh-battle.jpg" alt=""><span>Welcome to the New Home<small>Survivor-like • отладка</small></span></a><a class="dd-all" href="projects.html">Все проекты →</a></div>
+        <div class="dd-menu" role="menu"><a href="progger-simulator.html"><img src="images/progger-room.jpg" alt=""><span>Progger Simulator<small>Симулятор программиста • в RuStore</small></span></a><a href="last-bus-run.html"><img src="images/lbr-menu.jpg" alt=""><span>Last Bus Run<small>Зимний раннер • в RuStore</small></span></a><a href="new-home.html"><img src="images/nh-battle.jpg" alt=""><span>Welcome to the New Home<small>Survivor-like • отладка</small></span></a><a href="dead-lanes.html"><img src="images/dead-lanes-icon.jpg" alt=""><span>Dead Lanes<small>Зомби-шутер • скоро в RuStore</small></span></a><a class="dd-all" href="projects.html">Все проекты →</a></div>
       </div>
       <a href="about.html">О студии</a>
       <a href="contacts.html">Контакты</a>
@@ -542,7 +572,7 @@ a.game{display:block;color:inherit}
   <nav class="mobile-menu" id="mobileMenu" aria-label="Мобильная навигация">
     <a href="index.html">Главная</a>
     <a href="projects.html" class="cur">Проекты</a>
-    <a class="sub" href="progger-simulator.html">Progger Simulator</a><a class="sub" href="last-bus-run.html">Last Bus Run</a><a class="sub" href="new-home.html">Welcome to the New Home</a>
+    <a class="sub" href="progger-simulator.html">Progger Simulator</a><a class="sub" href="last-bus-run.html">Last Bus Run</a><a class="sub" href="new-home.html">Welcome to the New Home</a><a class="sub" href="dead-lanes.html">Dead Lanes</a>
     <a href="about.html">О студии</a>
     <a href="contacts.html">Контакты</a>
     <a href="contacts.html" class="btn btn-primary" style="margin-top:8px;color:#fff">Связаться</a>
@@ -552,27 +582,26 @@ a.game{display:block;color:inherit}
 <section class="page-head">
   <div class="container">
     <div class="crumbs"><a href="index.html">Главная</a><span>/</span><span>Проекты</span></div>
-    <h1>Игры <span class="grad-text">в разработке</span></h1>
+    <h1>Наши <span class="grad-text">игры</span></h1>
     <p class="lead">Выберите игру — у каждой отдельная страница с описанием, статусом и скриншотами.</p>
-    <div class="proj-tabs" role="tablist"><a href="progger-simulator.html" role="tab"><img src="images/progger-room.jpg" alt="">Progger Simulator</a><a href="last-bus-run.html" role="tab"><img src="images/lbr-menu.jpg" alt="">Last Bus Run</a><a href="new-home.html" role="tab"><img src="images/nh-battle.jpg" alt="">Welcome to the New Home</a></div>
+    <div class="proj-tabs" role="tablist"><a href="progger-simulator.html" role="tab"><img src="images/progger-room.jpg" alt="">Progger Simulator</a><a href="last-bus-run.html" role="tab"><img src="images/lbr-menu.jpg" alt="">Last Bus Run</a><a href="new-home.html" role="tab"><img src="images/nh-battle.jpg" alt="">Welcome to the New Home</a><a href="dead-lanes.html" role="tab"><img src="images/dead-lanes-icon.jpg" alt="">Dead Lanes</a></div>
   </div>
 </section>
 <section class="block tight">
   <div class="container">
-    <div class="games games-3">
+    <div class="games games-4">
       <a href="progger-simulator.html" class="game reveal" style="transition-delay:0s">
         <div class="game-glow"></div>
         <div class="game-inner"><div class="glare"></div>
           <div class="poster">
             <img src="images/progger-room.jpg" alt="Progger Simulator — комната программиста" loading="lazy">
-            <span class="status st-soon"><i></i>Скоро в RuStore</span>
+            <span class="status st-out"><i></i>Уже в RuStore</span>
           </div>
           <div class="game-body">
             <span class="genre">Симулятор / Тайкун • 3D</span>
             <h3>Progger Simulator</h3>
             <p class="game-desc">Симулятор программиста из панельки: собирайте ПК, ставьте системы от Shindows 1.0 до КвантОС, берите заказы на фрилансе и копите на мечту в 500 миллионов.</p>
-            <div class="progress-head"><span>Готовность к релизу</span><b>90%</b></div>
-            <div class="bar bar-soon" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"><span data-progress="90"></span></div>
+            <div class="released"><i></i>Вышла в RuStore — играйте бесплатно</div>
             <span class="game-more">Открыть страницу игры →</span>
           </div>
         </div>
@@ -581,14 +610,13 @@ a.game{display:block;color:inherit}
         <div class="game-inner"><div class="glare"></div>
           <div class="poster">
             <img src="images/lbr-menu.jpg" alt="Главное меню игры Last Bus Run" loading="lazy">
-            <span class="status st-soon"><i></i>Скоро в RuStore</span>
+            <span class="status st-out"><i></i>Уже в RuStore</span>
           </div>
           <div class="game-body">
             <span class="genre">Аркадный раннер</span>
             <h3>Last Bus Run</h3>
             <p class="game-desc">Утро понедельника, гололёд и маршрутка № 42, которая никого не ждёт. Уворачивайтесь от бабушек с сумками и успейте к остановке. 117 уровней и боссы.</p>
-            <div class="progress-head"><span>Готовность к релизу</span><b>85%</b></div>
-            <div class="bar bar-soon" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><span data-progress="85"></span></div>
+            <div class="released"><i></i>Вышла в RuStore — играйте бесплатно</div>
             <span class="game-more">Открыть страницу игры →</span>
           </div>
         </div>
@@ -608,6 +636,22 @@ a.game{display:block;color:inherit}
             <span class="game-more">Открыть страницу игры →</span>
           </div>
         </div>
+      </a><a href="dead-lanes.html" class="game reveal" style="transition-delay:0.3s">
+        <div class="game-glow"></div>
+        <div class="game-inner"><div class="glare"></div>
+          <div class="poster">
+            <img src="images/dead-lanes-1.jpg" alt="Dead Lanes — зомби-шутер на двух полосах" loading="lazy">
+            <span class="status st-zombie"><i></i>Новинка • скоро в RuStore</span>
+          </div>
+          <div class="game-body">
+            <span class="genre">3D-шутер / зомби-апокалипсис</span>
+            <h3>Dead Lanes</h3>
+            <p class="game-desc">Две полосы дороги: по одной катятся бонусы, по другой прёт орда зомби. Собирайте усиления, держите оборону, побеждайте боссов — и доберитесь до лаборатории с вакциной.</p>
+            <div class="progress-head"><span>Бета, готовится к публикации</span><b>BETA</b></div>
+            <div class="bar bar-zombie" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"><span data-progress="90"></span></div>
+            <span class="game-more">Открыть страницу игры →</span>
+          </div>
+        </div>
       </a>
     </div>
   </div>
@@ -623,6 +667,7 @@ a.game{display:block;color:inherit}
         <a href="progger-simulator.html">Progger Simulator</a>
         <a href="last-bus-run.html">Last Bus Run</a>
         <a href="new-home.html">Welcome to the New Home</a>
+        <a href="dead-lanes.html">Dead Lanes</a>
         <a href="about.html">О студии</a>
         <a href="contacts.html">Контакты</a>
         <a href="privacy.html">Конфиденциальность</a>
